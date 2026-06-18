@@ -9,6 +9,8 @@ const WA_BASE_URL = 'https://wa.me/918530231730';
 
 const EMAILJS_ENABLED = true;
 
+
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     name: '',
@@ -22,13 +24,24 @@ export default function Contact() {
   const [isSending, setIsSending] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [successOpen, setSuccessOpen] = useState(false);
+  
 
   // Keep submitted values temporarily so WhatsApp action can still generate the message after clearing.
   const [submittedSnapshot, setSubmittedSnapshot] = useState(formData);
 
+  
+
   const emailServiceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
   const emailTemplateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID;
   const emailPublicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY;
+
+  // TEMP DEBUG: verify what the browser bundle sees.
+  console.log('EmailJS envs:', {
+    serviceId: process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
+    templateId: process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,
+    publicKey: process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY,
+  });
+
 
   const handleChange = (
     e: React.ChangeEvent<
