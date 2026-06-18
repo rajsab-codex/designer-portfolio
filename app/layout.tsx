@@ -1,4 +1,3 @@
-import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Geist_Mono } from 'next/font/google'
 import './globals.css'
@@ -35,7 +34,7 @@ export default function RootLayout({
     <html lang="en" className={geistMono.variable}>
       <body className="bg-background text-foreground antialiased">
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' }
       </body>
     </html>
   )
